@@ -63,28 +63,28 @@ After modifying the input array in-place, the first 4 characters of chars should
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 36.35%)  
-**Memory:** 45.2 MB (beats 35.27%)  
-**Submitted:** 2026-11-30T08:42:00.421Z  
+**Runtime:** 1 ms (beats 99.92%)  
+**Memory:** 45.1 MB (beats 52.08%)  
+**Submitted:** 2026-11-30T08:49:25.538Z  
 
 ```java
 class Solution {
 
-    public static List<Integer> digsExtRev(int num){
+    // public static List<Integer> digsExtRev(int num){
 
-        List<Integer> list = new ArrayList<>();
+    //     List<Integer> list = new ArrayList<>();
 
-        while(num != 0){
-            int rem = num % 10;
-            list.add(rem);
-            num /= 10;
-        }
+    //     while(num != 0){
+    //         int rem = num % 10;
+    //         list.add(rem);
+    //         num /= 10;
+    //     }
 
-        Collections.reverse(list);
+    //     Collections.reverse(list);
 
-        return list;
+    //     return list;
 
-    }
+    // }
 
     public int compress(char[] chars) {
         
@@ -100,11 +100,9 @@ class Solution {
                 chars[write++] = chars[read-1];
                 
                 if(count > 1){
-
-                    List<Integer> digs = digsExtRev(count);
-
-                    for(int i=0; i<digs.size(); i++){
-                        chars[write++] = (char)('0' + digs.get(i));
+                    // List<Integer> digs = digsExtRev(count);
+                    for(char ch : Integer.toString(count).toCharArray()){
+                        chars[write++] = ch;
                     }
                 }
                 
@@ -117,11 +115,9 @@ class Solution {
         chars[write++] = chars[chars.length-1];
 
         if(count > 1){
-
-            List<Integer> digs = digsExtRev(count);
-
-            for(int i=0; i<digs.size(); i++){
-                chars[write++] = (char)('0' + digs.get(i));
+            // List<Integer> digs = digsExtRev(count);
+           for(char ch : Integer.toString(count).toCharArray()){
+                chars[write++] = ch;
             }
         }
 
