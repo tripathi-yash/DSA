@@ -63,7 +63,7 @@ In the end, $3$ lamps are on.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:06:43.972Z  
+**Submitted:** 2026-12-02T15:09:12.965Z  
 
 ```java
 import java.util.*;
