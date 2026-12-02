@@ -63,7 +63,7 @@ In the end, $3$ lamps are on.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:06:50.966Z  
+**Submitted:** 2026-12-02T15:35:18.936Z  
 
 ```java
 import java.util.*;
@@ -72,23 +72,50 @@ import java.io.*;
 
 class Codechef
 {
-    public static int serve(int x, int y){
-        return x * y;
+    public static int serve(boolean[] x, int n ){
+        int count = 0;
+        
+        for(int i=1; i<n; i++){
+            if(x[i]) count++;
+        }
+        
+        return count;
     }
+    
 	public static void main (String[] args) throws java.lang.Exception
 	{
 		// your code goes here
 		Scanner sc = new Scanner(System.in);
 		
 		int x = 0;
-		int y = 0;
+	    x = sc.nextInt();
 		
-		if(sc.hasNextInt()){
-		    x = sc.nextInt();
-		    y = sc.nextInt();
+		
+		while(x-- > 0){
+    		
+    		int y = 0;
+    		
+    		if(sc.hasNextInt()){
+    		    y = sc.nextInt();
+    		}
+		    
+		    boolean[] toggle = new boolean[y+1];
+		    
+    		for(int i=1; i<=y; i++){
+    		    
+    		    
+    		    for(int j=i; j<=y; j+=i){
+    		        
+    		        toggle[j] = !toggle[j];
+    		    }
+    		    
+    		    if(i<y && toggle[i])
+    		    toggle[i+1] = !toggle[i+1]; 
+    		}
+    		
+	        System.out.println(serve(toggle,toggle.length));
 		}
 		
-		System.out.println(serve(x,y));
     
 	}
 }
