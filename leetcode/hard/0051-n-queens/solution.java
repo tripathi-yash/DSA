@@ -1,6 +1,6 @@
 class Solution {
 
-    public void solve(int row, int n, char[][] board, List<List<String>> ans, boolean[] columns, boolean[] rightDiag, boolean[] leftDiag){
+    public void solve(int row, int n, char[][] board, List<List<String>> ans, boolean[] columns, boolean[] leftDiag, boolean[] rightDiag){
 
         // base case
         if(row == n){
@@ -12,19 +12,19 @@ class Solution {
 
         for(int col=0; col<n; col++){
             
-            if( columns[col] || rightDiag[row+col] || leftDiag[row-col+n-1]) continue;
+            if( columns[col] || leftDiag[row+col] || rightDiag[row-col+n-1]) continue;
 
             board[row][col] = 'Q';
             columns[col] = true;
-            leftDiag[row-col+n-1] = true;
-            rightDiag[row+col] = true;
+            rightDiag[row-col+n-1] = true;
+            leftDiag[row+col] = true;
 
-            solve(row+1,n,board,ans,columns,rightDiag,leftDiag);
+            solve(row+1,n,board,ans,columns,leftDiag,rightDiag);
 
             board[row][col] = '.';
             columns[col] = false;
-            leftDiag[row-col+n-1] = false;
-            rightDiag[row+col] = false;
+            rightDiag[row-col+n-1] = false;
+            leftDiag[row+col] = false;
         }
     }
 
@@ -44,7 +44,7 @@ class Solution {
             }
         }
 
-        solve(0, n , board , ans, columns,rightDiag,leftDiag);
+        solve(0, n , board , ans, columns,leftDiag,rightDiag);
 
         return ans;
     }
