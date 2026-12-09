@@ -54,7 +54,7 @@ Output
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:38:44.476Z  
+**Submitted:** 2026-12-09T15:58:36.356Z  
 
 ```java
 import java.util.*;
@@ -63,9 +63,6 @@ import java.io.*;
 
 class Codechef
 {
-    public static int serve(int x, int y){
-        return x * y;
-    }
 	public static void main (String[] args) throws java.lang.Exception
 	{
 		// your code goes here
@@ -76,12 +73,31 @@ class Codechef
 		
 		if(sc.hasNextInt()){
 		    x = sc.nextInt();
-		    y = sc.nextInt();
 		}
 		
-		System.out.println(serve(x,y));
-    
+		while(x-- > 0){
+		    
+    		y = sc.nextInt();
+    		
+		    List<Integer> list = new ArrayList<>();
+    		
+    		for(int i=0; i<y; i++){
+    		    list.add(sc.nextInt());
+    		}
+    		
+    	    int totalCost = 0;
+    	    int minSoFar = Integer.MAX_VALUE;
+    	    
+    	    for(int i=0; i < list.size(); i++){
+    	        
+    	        minSoFar = Math.min(minSoFar, list.get(i));
+    	        totalCost += minSoFar;
+    	    }
+    	    
+    	    System.out.println(totalCost);
+		}    
 	}
+	
 }
 
 ```
