@@ -22,7 +22,9 @@ class Codechef
 		    t = sc.nextInt();
 		}
 		
-		if(t % x == 0) System.out.println("RED");
-		else System.out.println("GREEN");
+		int remTime = t % (x + y);
+		
+		if(remTime < x ) System.out.println("GREEN");
+		else System.out.println("RED");
 	}
 }
