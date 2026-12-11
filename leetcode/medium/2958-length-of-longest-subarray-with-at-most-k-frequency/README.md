@@ -59,9 +59,9 @@ It can be shown that there are no good subarrays with length more than 4.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 82 ms (beats 9.07%)  
-**Memory:** 98.6 MB (beats 18.48%)  
-**Submitted:** 2026-12-11T15:49:17.246Z  
+**Runtime:** 77 ms (beats 19.05%)  
+**Memory:** 97.9 MB (beats 18.59%)  
+**Submitted:** 2026-12-11T15:50:43.857Z  
 
 ```java
 class Solution {
@@ -74,7 +74,7 @@ class Solution {
             
             map.put(nums[right], map.getOrDefault(nums[right],0)+1);
             
-            while(map.containsKey(nums[right]) && map.get(nums[right]) > k){
+            while(map.get(nums[right]) > k){
                 if(map.get(nums[left])>0) {
                     map.put(
                         nums[left], 
