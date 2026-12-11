@@ -8,7 +8,7 @@ class Solution {
             
             map.put(nums[right], map.getOrDefault(nums[right],0)+1);
             
-            while(map.containsKey(nums[right]) && map.get(nums[right]) > k){
+            while(map.get(nums[right]) > k){
                 if(map.get(nums[left])>0) {
                     map.put(
                         nums[left], 
