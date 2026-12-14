@@ -41,15 +41,15 @@ Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 23 ms (beats 74.47%)  
-**Memory:** 54.1 MB (beats 19.59%)  
-**Submitted:** 2026-12-14T14:22:30.514Z  
+**Runtime:** 25 ms (beats 53.04%)  
+**Memory:** 54.4 MB (beats 7.48%)  
+**Submitted:** 2026-12-14T14:44:19.089Z  
 
 ```java
 class Solution {
     public int subarraysDivByK(int[] nums, int k) {
         
-        HashMap<Integer,Integer> map = new HashMap<>();
+        HashMap<Integer,Integer> map = new HashMap<>(k);
 
         map.put(0,1);
         int count = 0, prefixSum = 0, rem = 0;
