@@ -23,9 +23,9 @@ Explanation: In the given intervals all the intervals overlap with the interval 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0.6 s  
+**Runtime:** 0.66 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-18T14:12:40.783Z  
+**Submitted:** 2026-12-18T14:32:48.738Z  
 
 ```java
 class Solution {
@@ -37,23 +37,14 @@ class Solution {
         Arrays.sort(arr, (a,b) -> Integer.compare(a[0], b[0]));
         
         for(int i=0; i<n; i++){
-            int start = arr[i][0];
-            int end = arr[i][1];
             
-            if(!ans.isEmpty() && ans.get(ans.size()-1).get(1) >= end){
-                continue;
+            if(ans.isEmpty() || ans.get(ans.size()-1).get(1) < arr[i][0]){
+                ans.add(new ArrayList<>(Arrays.asList(arr[i][0], arr[i][1])));
             }
-            
-            for(int j=i+1; j<n; j++){
-                if(end >= arr[j][0]){
-                    end = Math.max(end, arr[j][1]);
-                }
-                else {
-                    break;
-                }
+            else{
+                ArrayList<Integer> last = ans.get(ans.size()-1);
+                last.set(1, Math.max(arr[i][1], last.get(1)));
             }
-            
-            ans.add(new ArrayList<>(Arrays.asList(start, end)));
         }
         
         return ans;
