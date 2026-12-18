@@ -44,22 +44,32 @@ Explanation: 4 is less than twice the value of 3, so we return -1.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.5 MB (beats 79.60%)  
-**Submitted:** 2026-12-18T15:54:20.498Z  
+**Memory:** 42.4 MB (beats 89.49%)  
+**Submitted:** 2026-12-18T16:05:18.108Z  
 
 ```java
 class Solution {
     public int dominantIndex(int[] nums) {
         
-        int maxi = 0;
+        int maxi,maxi2;
 
-        for(int i=1; i<nums.length; i++){
-            if(nums[maxi] < nums[i]) maxi = i;
+        if(nums[0] > nums[1]) {
+            maxi=0;
+            maxi2 =1;
+        }else{
+            maxi = 1;
+            maxi2 = 0;
         }
 
-        for(int i=0; i<nums.length; i++){
-            if(i != maxi && nums[maxi]/2 < nums[i]) return -1;
+        for(int i=2; i<nums.length; i++){
+            if(nums[maxi] < nums[i]) { 
+                maxi2 = maxi;
+                maxi = i;
+                }
+            else if(nums[maxi2] < nums[i] && maxi != maxi2 ) maxi2 = i;
         }
+
+        if(nums[maxi]/2 < nums[maxi2]) return -1;
 
         return maxi;
     }
