@@ -40,9 +40,9 @@ Explanation: After calling your function, the input array is modified to: [1,2,3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-20T20:11:29.237Z  
+**Runtime:** 1 ms (beats 99.18%)  
+**Memory:** 46.5 MB (beats 39.22%)  
+**Submitted:** 2026-12-20T20:11:43.052Z  
 
 ```java
 class Solution {
@@ -54,7 +54,7 @@ class Solution {
         while(i<n){
             if(arr[k] == 0){
                 temp[i++] = 0;
-                if(i<n-1) temp[i++] = 0;
+                if(i<n) temp[i++] = 0;
             }else{
                 temp[i++] = arr[k];
             }
