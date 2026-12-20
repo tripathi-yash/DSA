@@ -7,7 +7,7 @@ class Solution {
         while(i<n){
             if(arr[k] == 0){
                 temp[i++] = 0;
-                if(i<n-1) temp[i++] = 0;
+                if(i<n) temp[i++] = 0;
             }else{
                 temp[i++] = arr[k];
             }
