@@ -2,26 +2,28 @@ class Solution {
     public int minDeletion(String s, int k) {
         
         int[] distinct = new int[26];
-        List<Integer> freqVal = new ArrayList<>();
+        int count = 0;
 
         for(int i=0; i<s.length(); i++){
-            distinct[s.charAt(i)-'a']++;
+            int idx = s.charAt(i)-'a';
+            if(distinct[idx] == 0) count++;
+            distinct[idx]++;
         }
+        
+        if(count-k <= 0) return 0;
         
         int ans = 0;
-        for(int j=0; j<26; j++){
-            if(distinct[j] != 0){
-                freqVal.add(distinct[j]);
-            }
-        }
+        Arrays.sort(distinct);
+        int toRemove = count - k;
 
-        if(freqVal.size()-k <= 0) return 0;
-        Collections.sort(freqVal);
-        
-        int toRemove = freqVal.size() - k;
-        for(int val: freqVal){
-            ans += val;
-            if(--toRemove == 0) break; 
+        for(int val: distinct){
+            
+            if(val != 0) {
+                ans += val;
+                --toRemove;
+            }
+
+            if(toRemove == 0) break; 
         }
 
         return  ans;
