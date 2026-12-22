@@ -60,35 +60,37 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 96.53%)  
-**Memory:** 43.3 MB (beats 76.88%)  
-**Submitted:** 2026-12-22T04:05:41.359Z  
+**Runtime:** 4 ms (beats 83.81%)  
+**Memory:** 43.3 MB (beats 85.55%)  
+**Submitted:** 2026-12-22T04:11:14.095Z  
 
 ```java
 class Solution {
     public int minDeletion(String s, int k) {
         
         int[] distinct = new int[26];
-        List<Integer> freqVal = new ArrayList<>();
+        int count = 0;
 
         for(int i=0; i<s.length(); i++){
-            distinct[s.charAt(i)-'a']++;
+            int idx = s.charAt(i)-'a';
+            if(distinct[idx] == 0) count++;
+            distinct[idx]++;
         }
+        
+        if(count-k <= 0) return 0;
         
         int ans = 0;
-        for(int j=0; j<26; j++){
-            if(distinct[j] != 0){
-                freqVal.add(distinct[j]);
-            }
-        }
+        Arrays.sort(distinct);
+        int toRemove = count - k;
 
-        if(freqVal.size()-k <= 0) return 0;
-        Collections.sort(freqVal);
-        
-        int toRemove = freqVal.size() - k;
-        for(int val: freqVal){
-            ans += val;
-            if(--toRemove == 0) break; 
+        for(int val: distinct){
+            
+            if(val != 0) {
+                ans += val;
+                --toRemove;
+            }
+
+            if(toRemove == 0) break; 
         }
 
         return  ans;
