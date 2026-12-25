@@ -43,18 +43,24 @@ Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 29.60%)  
-**Memory:** 46.6 MB (beats 26.76%)  
-**Submitted:** 2026-12-25T18:53:40.665Z  
+**Runtime:** 1 ms (beats 63.21%)  
+**Memory:** 46.3 MB (beats 64.08%)  
+**Submitted:** 2026-12-25T19:07:01.284Z  
 
 ```java
 class Solution {
     public int countNegatives(int[][] grid) {
         
-        int count = 0, m=grid.length, n=grid[0].length;
+        int count = 0, m=grid.length, n=grid[0].length,i=0,j=n-1;
         
-        for(int i=0; i<m*n; i++){
-            if(grid[i/n][i%n]<0)count++;
+        while(i<m ){
+            if(j>=0 && grid[i][j] < 0){
+                count++;
+                j--;
+            } else{
+                i++;
+                j = n-1;
+            }
         }
 
         return count;
