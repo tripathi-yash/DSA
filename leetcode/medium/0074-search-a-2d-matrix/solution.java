@@ -3,20 +3,20 @@ class Solution {
         
         int m=matrix.length, n=matrix[0].length;
 
-        int left=0, right=m*(n-1);
+        int left=0, right=m*n-1;
 
-        while(left<right){
+        while(left<=right){
 
             int mid = left+(right-left)/2;
 
-            if(matrix[left/n][mid/n] == target){
+            if(matrix[mid/n][mid%n] == target){
                 return true;
             }
-            else if(matrix[left/n][mid/n] < target){
-                right = mid-1; 
+            else if(matrix[mid/n][mid%n] < target){
+                left = mid+1; 
             }
             else{
-                left = mid+1;
+                right = mid-1;
             }
         }
 
