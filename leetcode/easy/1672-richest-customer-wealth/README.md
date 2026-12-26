@@ -4,12 +4,14 @@
 
 ## Problem
 
-You are given an `m x n` integer grid `accounts` where `accounts[i][j]` is the amount of money the `i​​​​​​​​​​​th​​​​` customer has in the `j​​​​​​​​​​​th`​​​​ bank. Return *the  **wealth**  that the richest customer has.* 
+You are given an `m x n` integer grid `accounts` where `accounts[i][j]` is the amount of money the `i​​​​​​​​​​​th​​​​` customer has in the `j​​​​​​​​​​​th`​​​​ bank. Return *the **wealth** that the richest customer has.* 
 
-A customer's  **wealth**  is the amount of money they have in all their bank accounts. The richest customer is the customer that has the maximum  **wealth**.
+A customer's **wealth** is the amount of money they have in all their bank accounts. The richest customer is the customer that has the maximum **wealth**.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -46,37 +48,23 @@ Output: 17
 
  **Constraints:** 
 
-- m == accounts.length
-- n == accounts[i].length
-- 1 <= m, n <= 50
-- 1 <= accounts[i][j] <= 100
+- `m == accounts.length`
+- `n == accounts[i].length`
+- `1 <= m, n <= 50`
+- `1 <= accounts[i][j] <= 100`
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 44 MB (beats 88.53%)  
-**Submitted:** 2026-11-01T04:29:12.135Z  
+**Memory:** 19.3 MB (beats 10.43%)  
+**Submitted:** 2026-12-26T09:58:39.877Z  
 
-```java
-class Solution {
-    public int maximumWealth(int[][] accounts) {
+```py
+class Solution:
+    def maximumWealth(self, accounts: list[list[int]]) -> int:
         
-        int maxWealth = 0;
-
-        for(int i=0; i<accounts.length; i++){
-            int w = 0;
-            
-            for(int j=0; j<accounts[i].length; j++){
-                w += accounts[i][j];
-            } 
-
-            maxWealth = Math.max(maxWealth, w);
-        }
-
-        return maxWealth;
-    }
-}
+        return max([sum(row) for row in accounts])
 ```
 
 ---
