@@ -11,7 +11,7 @@ A **lucky number** is an element of the matrix such that it is the minimum eleme
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
@@ -51,53 +51,38 @@ Explanation: 7 is the only lucky number since it is the minimum in its row and t
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 4 ms (beats 29.39%)  
-**Memory:** 46.1 MB (beats 96.06%)  
-**Submitted:** 2026-12-26T09:41:13.330Z  
+**Language:** Python  
+**Runtime:** 5 ms (beats 40.21%)  
+**Memory:** 19.3 MB (beats 93.98%)  
+**Submitted:** 2026-12-26T09:53:04.734Z  
 
-```java
-class Solution {
-    public List<Integer> luckyNumbers(int[][] matrix) {
+```py
+class Solution:
+    def luckyNumbers(self, matrix: list[list[int]]) -> list[int]:
         
-        List<Integer> minRow = new ArrayList<>();
-        List<Integer> minCol = new ArrayList<>();
+        m = len(matrix)
+        n = len(matrix[0])
 
-        for(int i=0; i<matrix.length; i++){
-                int min = Integer.MAX_VALUE; 
-           for(int j=0; j<matrix[0].length; j++){
-                if(matrix[i][j] < min) {
-                    min = matrix[i][j];
-                }
-           } 
-           minRow.add(min);
-        }
+        max_row_min = -float('inf')
+        for i in range(m):
+            row_min = float('inf')
+            for j in range(n):
+                row_min = min(row_min, matrix[i][j])
+            max_row_min = max(max_row_min,row_min)
 
-        for(int i=0; i<matrix[0].length; i++){
-            int max = Integer.MIN_VALUE; 
-           for(int j=0; j<matrix.length; j++){
-                if(matrix[j][i] > max) {
-                    max = matrix[j][i];
-                }
-           } 
-           minCol.add(max);
-        }
+        min_col_max = float('inf')
+        for i in range(n):
+            col_max = -float('inf')
+            for j in range(m):
+                col_max = max(col_max, matrix[j][i])
+            min_col_max = min(min_col_max,col_max)
 
-        List<Integer> ans = new ArrayList<>();
+        ans = []
+        if max_row_min == min_col_max:
+            ans.append(max_row_min)
 
-        outer:
-        for(int val : minRow){
-            for(int val2 : minCol){
-                if(val == val2) {
-                    ans.add(val);
-                    break outer;
-                }
-            }
-        }
+        return ans
 
-        return ans;
-    }
-}
 ```
 
 ---
