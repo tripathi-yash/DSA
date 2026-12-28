@@ -56,27 +56,39 @@ Hence, answer = [10,25]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 745 ms (beats 15.79%)  
-**Memory:** 84.3 MB (beats 48.84%)  
-**Submitted:** 2026-12-28T11:02:01.598Z  
+**Runtime:** 3 ms (beats 99.29%)  
+**Memory:** 83.9 MB (beats 83.59%)  
+**Submitted:** 2026-12-28T11:18:10.450Z  
 
 ```java
 class Solution {
     public int[] corpFlightBookings(int[][] bookings, int n) {
-        int[] arr = new int[n];
+        int[] arr = new int[n+1];
 
         for(int i=0; i<bookings.length; i++){
             int left = bookings[i][0]-1;
             int right = bookings[i][1]-1;
             int bookns = bookings[i][2];
 
-            while(left<=right){
-                arr[left] += bookns; 
-                left++;
-            }
+            // while(left<=right){
+            //     arr[left] += bookns; 
+            //     left++;
+            // }
+
+            arr[left] += bookns;
+            arr[right+1] -=bookns;
         }
 
-        return arr;
+        for(int i=1; i<n+1; i++){
+            arr[i] = arr[i-1] + arr[i];
+        }
+
+        int[] ans = new int[n];
+        for(int j=0; j<n; j++){
+            ans[j] = arr[j];
+        }
+
+        return ans;
     }
 }
 ```
