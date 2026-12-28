@@ -4,13 +4,13 @@
 
 ## Problem
 
-Given an array of integers `nums`, calculate the  **pivot index**  of this array.
+Given an array of integers `nums`, calculate the **pivot index** of this array.
 
-The  **pivot index**  is the index where the sum of all the numbers  **strictly**  to the left of the index is equal to the sum of all the numbers  **strictly**  to the index's right.
+The **pivot index** is the index where the sum of all the numbers **strictly** to the left of the index is equal to the sum of all the numbers **strictly** to the index's right.
 
 If the index is on the left edge of the array, then the left sum is `0` because there are no elements to the left. This also applies to the right edge of the array.
 
-Return  *the  **leftmost pivot index***. If no such index exists, return `-1`.
+Return *the **leftmost pivot index***. If no such index exists, return `-1`.
 
  
 
@@ -53,39 +53,33 @@ Right sum = nums[1] + nums[2] = 1 + -1 = 0
 
  **Constraints:** 
 
-- 1 <= nums.length <= 104
-- -1000 <= nums[i] <= 1000
+- `1 <= nums.length <= 104`
+- `-1000 <= nums[i] <= 1000`
 
  
 
- **Note:**  This question is the same as 1991: https://leetcode.com/problems/find-the-middle-index-in-array/
+ **Note:** This question is the same as 1991: https://leetcode.com/problems/find-the-middle-index-in-array/
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 23.88%)  
-**Memory:** 47.1 MB (beats 42.12%)  
-**Submitted:** 2026-11-28T04:49:58.005Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 47 MB (beats 38.11%)  
+**Submitted:** 2026-12-28T07:04:17.453Z  
 
 ```java
 class Solution {
     public int pivotIndex(int[] nums) {
-        
         int totalSum = 0;
-
-        for(int i =0; i<nums.length; i++){
-
+        for(int i=0; i<nums.length; i++){
             totalSum += nums[i];
         }
 
         int leftSum = 0;
-
         for(int i=0; i<nums.length; i++){
-            
             if(leftSum == totalSum - leftSum - nums[i]){
                 return i;
             }
-
             leftSum += nums[i];
         }
 
