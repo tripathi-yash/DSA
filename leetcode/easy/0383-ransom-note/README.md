@@ -1,0 +1,73 @@
+# Ransom Note
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Easy-green)
+
+## Problem
+
+Given two strings `ransomNote` and `magazine`, return `true` *if* `ransomNote` *can be constructed by using the letters from* `magazine` *and* `false` *otherwise*.
+
+Each letter in `magazine` can only be used once in `ransomNote`.
+
+ 
+
+Original
+Java
+ **Example 1:** 
+
+```
+Input: ransomNote = "a", magazine = "b"
+Output: false
+
+```
+
+ **Example 2:** 
+
+```
+Input: ransomNote = "aa", magazine = "ab"
+Output: false
+
+```
+
+ **Example 3:** 
+
+```
+Input: ransomNote = "aa", magazine = "aab"
+Output: true
+
+```
+
+ 
+
+ **Constraints:** 
+
+- `1 <= ransomNote.length, magazine.length <= 105`
+- `ransomNote` and `magazine` consist of lowercase English letters.
+
+## Solution
+
+**Language:** Java  
+**Runtime:** 2 ms (beats 93.04%)  
+**Memory:** 46.7 MB (beats 21.82%)  
+**Submitted:** 2027-01-01T15:31:14.977Z  
+
+```java
+class Solution {
+    public boolean canConstruct(String ransomNote, String magazine) {
+        
+        int[] map = new int[26];
+
+        for(int i=0; i<magazine.length(); i++)   map[magazine.charAt(i) - 'a']++;    
+
+        for(int j=0; j<ransomNote.length(); j++){
+            if(map[ransomNote.charAt(j)-'a'] == 0) return false;
+            else map[ransomNote.charAt(j)-'a']--;
+        } 
+
+        return true;
+    }
+}
+```
+
+---
+
+[View on LeetCode](https://leetcode.com/problems/ransom-note/)
