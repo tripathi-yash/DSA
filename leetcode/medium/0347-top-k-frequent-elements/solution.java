@@ -8,19 +8,23 @@ class Solution {
             map.put(x, map.getOrDefault(x,0)+1);
         }
 
-        List<Map.Entry<Integer, Integer>> sortedList = map
-            .entrySet()
-            .stream()
-            .sorted(Map.Entry.<Integer,Integer>comparingByValue().reversed())
-            .toList();
+        PriorityQueue<Map.Entry<Integer,Integer>> minHeap = new PriorityQueue<>(
+            Map.Entry.comparingByValue()
+        );
+
+        for(Map.Entry<Integer,Integer> entry: map.entrySet()){
+
+            minHeap.add(entry);
+            if(minHeap.size() > k){
+                minHeap.poll();
+            }
+        }
 
         int[] ans = new int[k];
         int i=0;
-        for(Map.Entry<Integer, Integer> entry: sortedList){
-            if(i == k) break;
-            ans[i++] = entry.getKey();
+        while(minHeap.size() > 0){
+            ans[i++] = minHeap.poll().getKey();
         }
-
         return ans;
     }
 }
