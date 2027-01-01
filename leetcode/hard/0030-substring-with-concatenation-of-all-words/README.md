@@ -15,7 +15,7 @@ Return an array of *the starting indices* of all the concatenated substrings in 
  
 
 Original
-Python3
+Java
  **Example 1:** 
 
  **Input:** s = "barfoothefoobarman", words = ["foo","bar"]
@@ -57,56 +57,65 @@ The substring starting at 6 is `"foobarthe"`. It is the concatenation of `["foo"
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 6252 ms (beats 14.32%)  
-**Memory:** 20.1 MB (beats 6.12%)  
-**Submitted:** 2027-01-01T20:42:05.746Z  
+**Language:** Java  
+**Runtime:** 20 ms (beats 7.93%)  
+**Memory:** 47.3 MB (beats 6.29%)  
+**Submitted:** 2027-01-01T21:56:43.896Z  
 
-```py
-class Solution:
+```java
+class Solution {
 
-    def is_freq_Equal(self, map_S : dict , map_W : dict) -> bool:
+    private static boolean isFreqEqual(Map<String, Integer> mapW, Map<String, Integer> mapS){
 
-        if(len(map_S) != len(map_W)):
-            return False
+        for(Map.Entry<String, Integer> entry: mapW.entrySet()){
+            if(!entry.getValue().equals(mapS.get(entry.getKey()))){
+                return false;
+            }
+        }
 
-        for k,v in map_W.items():
-            if(map_S.get(k) != v):
-                return False
+        return true;
+    }
 
-        return True  
-
-    def findSubstring(self, s: str, words: List[str]) -> List[int]:
+    public List<Integer> findSubstring(String s, String[] words) {
         
-        word_len = len(words[0])
-        total_words = len(words)
-        n =  total_words * word_len
+        Map<String, Integer> mapW = new HashMap<>();
+        int wordLen = words[0].length();
+        int wordSize = words.length;
 
-        map_W = {}
-        for word in words:
-                map_W[word] = map_W.get(word,0)+1
+        int window =  wordSize * wordLen;
 
-        ans = []
-        for left_offset in range(0,len(s)-n+1):
-            map_S = {}
+        for(String w : words){
+            mapW.put(w, mapW.getOrDefault(w,0)+1);
+        }
+        
+        List<Integer> ans = new ArrayList<>();
 
-            # createa a window of n from starting left_offset
-            for right in range(left_offset, left_offset+n, word_len): 
-                w = s[right : right+word_len] # makes a word of word_len
+        for(int i=0; i<wordLen; i++){
+
+            Map<String, Integer> mapS = new HashMap<>();
+            int leftOffset = i;
+
+            for(int right=i; right<s.length()-wordLen+1; right+=wordLen){
                 
-                if(w not in map_W):
-                    break
-                map_S[w] = map_S.get(w,0)+1
+                String currWord = s.substring(right,right+wordLen);
+                mapS.put(currWord, mapS.getOrDefault(currWord,0)+1);
 
-            if(self.is_freq_Equal(map_S,map_W)):
-                ans.append(left_offset)
+                if(right-leftOffset + wordLen > window){
+                    String leftWord = s.substring(leftOffset,leftOffset+wordLen);
+                    mapS.put(leftWord, mapS.get(leftWord) - 1);
+                    leftOffset += wordLen;
+                }
 
-        return ans
-
-
-
-
-
+                if (right-leftOffset + wordLen == window){
+                    if(isFreqEqual(mapW, mapS)){
+                        ans.add(leftOffset);
+                    }
+                }
+            }
+        }
+        return ans;
+    }
+}
 ```
 
 ---
