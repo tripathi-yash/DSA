@@ -45,8 +45,8 @@ Java
 
 **Language:** Java  
 **Runtime:** 18 ms (beats 17.28%)  
-**Memory:** 47.5 MB (beats 13.08%)  
-**Submitted:** 2027-01-01T10:08:01.683Z  
+**Memory:** 47 MB (beats 77.78%)  
+**Submitted:** 2027-01-01T10:30:58.629Z  
 
 ```java
 class Solution {
@@ -59,19 +59,23 @@ class Solution {
             map.put(x, map.getOrDefault(x,0)+1);
         }
 
-        List<Map.Entry<Integer, Integer>> sortedList = map
-            .entrySet()
-            .stream()
-            .sorted(Map.Entry.<Integer,Integer>comparingByValue().reversed())
-            .toList();
+        PriorityQueue<Map.Entry<Integer,Integer>> minHeap = new PriorityQueue<>(
+            Map.Entry.comparingByValue()
+        );
+
+        for(Map.Entry<Integer,Integer> entry: map.entrySet()){
+
+            minHeap.add(entry);
+            if(minHeap.size() > k){
+                minHeap.poll();
+            }
+        }
 
         int[] ans = new int[k];
         int i=0;
-        for(Map.Entry<Integer, Integer> entry: sortedList){
-            if(i == k) break;
-            ans[i++] = entry.getKey();
+        while(minHeap.size() > 0){
+            ans[i++] = minHeap.poll().getKey();
         }
-
         return ans;
     }
 }
